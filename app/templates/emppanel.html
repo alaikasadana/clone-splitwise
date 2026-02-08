@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}<title>Employee Dashboard</title>{% endblock title %}
+
+{% block extra_css %}
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+
+<style>
+.sw-dashboard{
+  --sw-green:#00b386;
+  --sw-green-dark:#009b75;
+  --sw-bg:#f7f8f9;
+  --sw-card:#fff;
+  --sw-text:#1f2937;
+  --sw-muted:#6b7280;
+  --sw-danger:#ef4444;
+  background:var(--sw-bg);
+  min-height:100vh;
+  display:flex;
+  font-family:Lato,Arial,sans-serif;
+}
+
+/* sidebar */
+.sw-sidebar{
+  width:80px;
+  background:#1f2937;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:22px 0;
+  gap:26px;
+}
+.sw-nav-icon{color:#9ca3af;text-decoration:none}
+.sw-nav-icon:hover,.sw-nav-icon.active{color:#fff}
+
+/* action panel */
+.sw-action-panel{
+  width:280px;
+  background:var(--sw-card);
+  border-right:1px solid #e5e7eb;
+  padding:25px 20px;
+  display:flex;
+  flex-direction:column;
+}
+.sw-panel-title{
+  font-size:12px;
+  font-weight:700;
+  color:var(--sw-muted);
+  text-transform:uppercase;
+  margin-bottom:14px;
+}
+.sw-action-item{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 14px;
+  border-radius:10px;
+  text-decoration:none;
+  color:var(--sw-text);
+  font-weight:600;
+  background:#f9fafb;
+  margin-bottom:8px;
+}
+.sw-action-item:hover{background:var(--sw-green);color:#fff}
+
+/* main */
+.sw-main{flex:1;padding:30px}
+
+/* cards */
+.sw-card{
+  background:var(--sw-card);
+  border-radius:16px;
+  padding:25px;
+  box-shadow:0 8px 20px rgba(0,0,0,.06);
+  margin-bottom:25px;
+}
+
+/* profile */
+.sw-profile{display:flex;gap:20px;align-items:center}
+.sw-status{
+  background:#dcfce7;
+  color:#166534;
+  padding:4px 12px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* stats */
+.sw-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+/* forms */
+.sw-form-group{margin-bottom:15px}
+.sw-form-group label{font-weight:600;color:var(--sw-muted);display:block;margin-bottom:6px}
+.sw-form-group input,
+.sw-form-group textarea,
+.sw-form-group select{
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #d1d5db;
+}
+.sw-btn{
+  background:var(--sw-green);
+  color:#fff;
+  border:none;
+  padding:12px 26px;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+.sw-btn:hover{background:var(--sw-green-dark)}
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+<div class="sw-dashboard">
+
+  <!-- SIDEBAR -->
+  <div class="sw-sidebar">
+    <a href="{% url 'emppanel' %}" class="sw-nav-icon active">
+      <span class="material-icons-outlined">dashboard</span>
+    </a>
+    <a href="#" class="sw-nav-icon">
+      <span class="material-icons-outlined">notifications</span>
+    </a>
+  </div>
+
+  <!-- ACTION PANEL -->
+  <div class="sw-action-panel">
+    <h4 class="sw-panel-title">Self Service</h4>
+
+    <a href="{% url 'profile' %}" class="sw-action-item">
+      <span class="material-icons-outlined">account_circle</span> My Profile
+    </a>
+
+    <a href="{% url 'apply_query' %}" class="sw-action-item">
+      <span class="material-icons-outlined">help_outline</span> Submit Query
+    </a>
+
+    <a href="{% url 'show_query' %}" class="sw-action-item">
+      <span class="material-icons-outlined">list</span> All Queries
+    </a>
+
+    <a href="{% url 'pending_query' %}" class="sw-action-item">
+      <span class="material-icons-outlined">pending</span> Pending Queries
+    </a>
+
+    <a href="{% url 'done_query' %}" class="sw-action-item">
+      <span class="material-icons-outlined">check_circle</span> Done Queries
+    </a>
+
+    <a href="{% url 'logout' %}" class="sw-action-item" style="margin-top:auto;color:var(--sw-danger)">
+      <span class="material-icons-outlined">logout</span> Logout
+    </a>
+  </div>
+
+  <!-- MAIN -->
+  <main class="sw-main">
+
+{% if profile %}
+<div class="sw-card sw-profile">
+  <div>
+    <h2>{{ data.name }}</h2>
+    <p style="color:#6b7280">{{ data.department.d_name }}</p>
+    <span class="sw-status">Active Employee</span>
+  </div>
+</div>
+
+<div class="sw-card">
+  <p><b>Email:</b> {{ data.email }}</p>
+  <p><b>Contact:</b> {{ data.contact }}</p>
+  <p><b>City:</b> {{ data.city }}</p>
+</div>
+
+{% elif apply_query %}
+<div class="sw-card" style="max-width:600px">
+<form method="POST" action="{% url 'submit_query' %}">
+{% csrf_token %}
+<div class="sw-form-group">
+<label>Name</label>
+<input type="text" name="name" value="{{ data.name }}" readonly>
+</div>
+<div class="sw-form-group">
+<label>Email</label>
+<input type="text" name="email" value="{{ data.email }}" readonly>
+</div>
+<div class="sw-form-group">
+<label>Query</label>
+<textarea name="message" rows="4"></textarea>
+</div>
+<div class="sw-form-group">
+<label>Department</label>
+<select name="dept">
+{% for i in depd %}
+<option value="{{ i.d_name }}">{{ i.d_name }}</option>
+{% endfor %}
+</select>
+</div>
+<button class="sw-btn">Submit</button>
+</form>
+</div>
+
+{% elif show_query %}
+<div class="sw-card">
+<h2>All Queries</h2>
+<table style="width:100%">
+<tr><th>#</th><th>Dept</th><th>Query</th><th>Status</th><th>Admin Reply</th></tr>
+{% for i in qdata %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ i.department }}</td>
+<td>{{ i.Query }}</td>
+<td>{{ i.status }}</td>
+<td>{{ i.admin_rep|default:"Not replied" }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% elif pending_query %}
+<div class="sw-card">
+<h2>Pending Queries</h2>
+<table style="width:100%">
+{% for i in qdata %}
+<tr>
+<td>{{ i.Query }}</td>
+<td><a href="{% url 'Edit' pk=i.id %}">Edit</a></td>
+<td><a href="{% url 'Del' pk=i.id %}">Delete</a></td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% elif Edit %}
+<div class="sw-card" style="max-width:600px">
+<form method="POST" action="{% url 'Edit_query' pk=Edit.id %}">
+{% csrf_token %}
+<div class="sw-form-group">
+<label>Query</label>
+<textarea name="message">{{ Edit.Query }}</textarea>
+</div>
+<button class="sw-btn">Update</button>
+</form>
+</div>
+
+{% elif done_query %}
+<div class="sw-card">
+<h2>Done Queries</h2>
+<table style="width:100%">
+{% for i in qdata %}
+<tr>
+<td>{{ i.Query }}</td>
+<td>{{ i.admin_rep }}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+
+{% else %}
+<h2>Welcome, {{ data.name }} 👋</h2>
+<div class="sw-stats">
+<div class="sw-card"><h3>{{ showdata.showq.count }}</h3><p>Open</p></div>
+<div class="sw-card"><h3>{{ showdata.pendingq.count }}</h3><p>Pending</p></div>
+<div class="sw-card"><h3>{{ showdata.doneq.count }}</h3><p>Done</p></div>
+</div>
+{% endif %}
+
+  </main>
+</div>
+{% endblock content %}
+
+
+
+{% block js %} 
+<script> setTimeout(() => { const msg = document.querySelector('.message-wrapper'); 
+if (msg) msg.style.display = 'none'; }, 2000); </script> 
+{% endblock js %}

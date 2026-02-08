@@ -1,0 +1,333 @@
+/* ✅ Reset + Splitwise Font */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Lato", Arial, sans-serif;
+}
+
+body {
+  background: #fff;
+  color: #222;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ✅ NAVBAR */
+.navbar {
+  width: 100%;
+  background: white;
+  border-bottom: 1px solid #eee;
+  padding: 18px 0;
+}
+
+.nav-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #111;
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.nav-logo img {
+  height: 55px;
+  width: auto;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-login {
+  text-decoration: none;
+  color: #00B386;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.nav-signup {
+  text-decoration: none;
+  background: #00B386;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0px 2px 0px rgba(0, 0, 0, 0.1);
+  transition: 0.25s;
+}
+
+.nav-signup:hover {
+  background: #009b75;
+}
+
+/* ✅ MAIN CONTENT
+.main-content {
+  min-height: 60vh;
+} */
+
+/* ✅ FOOTER */
+.footer {
+  width: 100%;
+  background: white;
+  padding-top: 60px;
+  border-top: 1px solid #eee;
+}
+
+.footer-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.2fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.footer-title {
+  color: #00B386;
+  font-weight: 700;
+  margin-bottom: 14px;
+  font-size: 15px;
+}
+
+.footer-col a {
+  display: block;
+  text-decoration: none;
+  color: #444;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.footer-col a:hover {
+  color: #00B386;
+}
+
+.footer-store {
+  text-align: right;
+}
+
+.store-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.store-buttons img {
+  height: 38px;
+  cursor: pointer;
+}
+
+.footer-made {
+  color: #444;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* ✅ Responsive Footer Columns */
+@media (max-width: 900px) {
+  .footer-cols {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-store {
+    text-align: left;
+  }
+
+  .store-buttons {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-cols {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+}
+
+/* ==========================================================
+   ✅ EXACT Splitwise Footer Mountains (Aligned + Shading)
+   ========================================================== */
+
+.footer-mountains {
+  margin-top: 45px;
+  width: 100%;
+  height: 165px; /* ✅ FIXED: smaller like Splitwise */
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✅ Each Mountain Container */
+.mountain {
+  position: absolute;
+  bottom: 0;
+  z-index: 1;
+}
+
+/* ✅ Shaded triangles inside mountain */
+.mountain .shade {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  width: 50%;
+}
+
+/* Left half triangle */
+.mountain .left {
+  left: 0;
+  clip-path: polygon(0% 100%, 100% 0%, 100% 100%);
+}
+
+/* Right half triangle */
+.mountain .right {
+  right: 0;
+  clip-path: polygon(0% 0%, 100% 100%, 0% 100%);
+}
+
+/* ✅ Colors (same as before) */
+.m1 .left  { background: #4b5056; }
+.m1 .right { background: #2f3338; }
+
+.m2 .left  { background: #21c7a5; }
+.m2 .right { background: #0e7a63; }
+
+.m3 .left  { background: #ff5a2c; }
+.m3 .right { background: #ff2d00; }
+
+.m4 .left  { background: #1bc5a3; }
+.m4 .right { background: #bfeee2; }
+
+.m5 .left  { background: #5a5f66; }
+.m5 .right { background: #3f444b; }
+
+.m6 .left  { background: #21c7a5; }
+.m6 .right { background: #0b3d2f; }
+
+.m7 .left  { background: #a77ae8; }
+.m7 .right { background: #d0b7ff; }
+
+.m8 .left  { background: #1bc5a3; }
+.m8 .right { background: #0b3d2f; }
+
+.m9 .left  { background: #ff3b1f; }
+.m9 .right { background: #ff6a2b; }
+
+/* ✅ UPDATED sizes + alignment (Sharper shape like screenshot) */
+.m1 {
+  left: -70px;
+  width: 360px;
+  height: 190px;
+  z-index: 1;
+}
+
+.m2 {
+  left: 180px;
+  width: 210px;
+  height: 135px;
+  z-index: 3;
+}
+
+.m3 {
+  left: 300px;
+  width: 370px;
+  height: 185px;
+  z-index: 2;
+}
+
+.m4 {
+  left: 470px;
+  width: 250px;
+  height: 155px;
+  z-index: 4;
+}
+
+.m5 {
+  left: 620px;
+  width: 390px;
+  height: 190px;
+  z-index: 2;
+}
+
+.m6 {
+  left: 890px;
+  width: 230px;
+  height: 145px;
+  z-index: 5;
+}
+
+.m7 {
+  left: 1010px;
+  width: 210px;
+  height: 140px;
+  z-index: 4;
+}
+
+.m8 {
+  left: 1120px;
+  width: 420px;
+  height: 205px;
+  z-index: 2;
+}
+
+.m9 {
+  left: 1390px;
+  width: 240px;
+  height: 150px;
+  z-index: 3;
+}
+
+/* ✅ RESPONSIVE scaling */
+@media (max-width: 1400px) {
+  .footer-mountains {
+    height: 140px;
+  }
+
+  .mountain {
+    transform: scale(0.85);
+    transform-origin: bottom left;
+  }
+}
+
+@media (max-width: 992px) {
+  .footer-mountains {
+    height: 120px;
+  }
+
+  .mountain {
+    transform: scale(0.7);
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-mountains {
+    height: 100px;
+  }
+
+  .mountain {
+    transform: scale(0.55);
+  }
+}

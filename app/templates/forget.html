@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+/* 🔐 Scoped to auth-page to avoid base.css override */
+.auth-page {
+    min-height: 100vh;
+    background: #f7f8f9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+/* Card */
+.auth-page .login-card {
+    background: #ffffff;
+    width: 420px;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+/* Logo */
+.auth-page .logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: #00B386; /* same as base.css */
+    margin-bottom: 25px;
+}
+
+/* Heading */
+.auth-page h2 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+/* Text */
+.auth-page p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+/* Input */
+.auth-page .input-field {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 20px;
+    outline: none;
+    background: #fff;
+}
+
+.auth-page .input-field:focus {
+    border-color: #00B386;
+    box-shadow: 0 0 0 2px rgba(0,179,134,0.15);
+}
+
+/* Button */
+.auth-page .btn-primary {
+    width: 100%;
+    background: #00B386;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.auth-page .btn-primary:hover {
+    background: #009b75;
+}
+
+/* Message */
+.auth-page .message {
+    color: #e74c3c;
+    font-size: 14px;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+/* Back link */
+.auth-page .back-link {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-page .back-link a {
+    color: #00B386;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-page .back-link a:hover {
+    text-decoration: underline;
+}
+</style>
+{% endblock extra_css %}
+{% block content %}
+
+<div class="auth-page">
+    <div class="login-card">
+
+        <div class="logo">Splitwise</div>
+
+        <h2>Forgot your password?</h2>
+
+        <p>
+            Enter your registered email address and we’ll send you an OTP to reset your password.
+        </p>
+
+        {% if messages %}
+            {% for i in messages %}
+                <div class="message">{{ i }}</div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" action="{% url 'forgot_password' %}">
+            {% csrf_token %}
+
+            <input type="email"
+                   name="email"
+                   placeholder="Email address"
+                   required
+                   class="input-field">
+
+            <button type="submit" class="btn-primary">
+                Send OTP
+            </button>
+        </form>
+
+        <div class="back-link">
+            <a href="{% url 'login' %}">Back to Sign in</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}

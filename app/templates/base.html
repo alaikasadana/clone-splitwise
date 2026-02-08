@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>{% block title %}My Project{% endblock %}</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+
+  <!-- Base CSS (Always loads) -->
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+  <!-- Page Specific CSS -->
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- ✅ NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+
+      <!-- Logo -->
+      <a href="{% url 'home' %}" class="nav-logo">
+        <img src="{% static 'images/logo.png' %}" alt="Logo">
+      </a>
+
+      <!-- Right links -->
+      <div class="nav-right">
+      {% comment %} {% if not user %} {% endcomment %}
+      
+        <a href="{% url 'login' %}" class="nav-login">Log in</a>
+        <a href="{% url 'signup' %}" class="nav-signup">Sign up</a>
+
+      {% comment %} {% else %}
+      <h1> WELCOME : {{ user.admin_n}}</h1>
+
+      {% endif %} {% endcomment %}
+      
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ✅ MAIN CONTENT -->
+  <main class="main-content">
+    {% block content %}
+    {% endblock %}
+  </main>
+
+  <!-- ✅ FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+
+      <div class="footer-cols">
+
+        <div class="footer-col">
+          <h4 class="footer-title">Splitwise</h4>
+          <a href="#">About</a>
+          <a href="#">Press</a>
+          <a href="#">Blog</a>
+          <a href="#">Jobs</a>
+          <a href="#">Calculators</a>
+          <a href="#">API</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">Account</h4>
+          <a href="{% url 'login' %}">Log in</a>
+          <a href="{% url 'signup' %}">Sign up</a>
+          <a href="#">Reset password</a>
+          <a href="#">Settings</a>
+          <a href="#">Splitwise Pro</a>
+          <a href="#">Splitwise Pay</a>
+          <a href="#">Splitwise Card</a>
+        </div>
+
+        <div class="footer-col">
+          <h4 class="footer-title">More</h4>
+          <a href="#">Contact us</a>
+          <a href="#">FAQ</a>
+          <a href="#">Site status</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Coastal Community Bank Privacy Policy</a>
+        </div>
+
+        <div class="footer-col footer-store">
+          <div class="store-buttons">
+            <img src="{% static 'images/google.png' %}" alt="Google Play">
+            <img src="{% static 'images/apple.png' %}" alt="App Store">
+          </div>
+          <p class="footer-made">Made with :) in Providence, RI, USA</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ✅ Splitwise Footer Mountains -->
+    <div class="footer-mountains">
+
+      <div class="mountain m1"><span class="shade left"></span><span class="shade right"></span></div>
+      <div class="mountain m2"><span class="shade left"></span><span class="shade right"></span></div>
+      <div class="mountain m3"><span class="shade left"></span><span class="shade right"></span></div>
+      <div class="mountain m4"><span class="shade left"></span><span class="shade right"></span></div>
+      <div class="mountain m5"><span class="shade left"></span><span class="shade right"></span></div>
+      <div class="mountain m6"><span class="shade left"></span><span class="shade right"></span></div>
+      <div class="mountain m7"><span class="shade left"></span><span class="shade right"></span></div>
+      <div class="mountain m8"><span class="shade left"></span><span class="shade right"></span></div>
+      <div class="mountain m9"><span class="shade left"></span><span class="shade right"></span></div>
+
+    </div>
+  </footer>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

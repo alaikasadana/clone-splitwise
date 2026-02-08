@@ -1,0 +1,166 @@
+{% comment %} {% extends "base.html" %} {% endcomment %}
+{% load static %}
+
+{% block title %}{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/signup.css' %}">
+{% endblock %}
+
+{% block content %}
+
+
+<section class="signup-wrapper">
+
+  <div class="signup-box">
+
+    <!-- ✅ Left Big Logo -->
+    <div class="signup-left">
+      <img src="{% static 'images/signup.png' %}" class="big-logo" alt="Splitwise Logo">
+    </div>
+
+    <!-- ✅ Right Area -->
+    <div class="signup-right">
+
+      <p class="mini-title">INTRODUCE YOURSELF</p>
+      <h1 class="main-title">Hi there! My name is</h1>
+
+      <!-- ✅ SIMPLE FORM (easy to store data) -->
+      <form method="POST" class="signup-form" id="signupForm">
+        {% csrf_token %}
+               {{x}}
+
+        <!-- ✅ STEP 1 -->
+        <div id="step1">
+          <input
+            type="text"
+            name="name"
+            id="nameInput"
+            class="signup-input"
+            required
+          />
+
+          <div class="btn-row">
+            <button type="button" class="btn-orange" id="step1Btn">
+              Sign me up!
+            </button>
+
+            <span class="or-text">or</span>
+
+            <button class="btn-google" type="button">
+              <img src="{% static 'images/google-g.png' %}" alt="Google">
+              Sign up with Google
+            </button>
+          </div>
+
+          <p class="terms-text">
+            By signing up, you accept the Splitwise <a href="#">Terms of Service</a>.
+          </p>
+        </div>
+
+        <!-- ✅ STEP 2 -->
+        <div id="step2" class="hidden-step">
+
+          <!-- Name stays (editable like Splitwise) -->
+          <input
+            type="text"
+            name="Name"
+            id="nameStep2"
+            class="signup-input"
+          />
+
+          <label class="label-text">Here’s my email address:</label>
+          <input
+            type="email"
+            name="Email"
+            class="signup-input small-input"
+            required
+          />
+
+          <label class="label-text">And here’s my password:</label>
+          <input
+            type="password"
+            name="Password"
+            class="signup-input small-input"
+            required
+          />
+
+          <!-- ✅ Captcha Placeholder (UI only) -->
+          <div class="captcha-box">
+            <div class="captcha-left">
+              <div class="loader-dots"></div>
+              <p>Verifying...</p>
+            </div>
+
+            <div class="captcha-right">
+              <p class="captcha-brand">CLOUDFLARE</p>
+              <p class="captcha-links">Privacy · Terms</p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn-orange">
+              Sign me up!
+            </button>
+
+            <span class="or-text">or</span>
+
+            <button class="btn-google" type="button">
+              <img src="{% static 'images/google-g.png' %}" alt="Google">
+              Sign up with Google
+            </button>
+          </div>
+
+          <p class="terms-text">
+            By signing up, you accept the Splitwise <a href="#">Terms of Service</a>.
+          </p>
+
+          <p class="currency-text">
+            Don't use USD for currency? <a href="#">Click here.</a>
+          </p>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  const step1 = document.getElementById("step1");
+  const step2 = document.getElementById("step2");
+
+  const nameInput = document.getElementById("nameInput");
+  const nameStep2 = document.getElementById("nameStep2");
+
+  const step1Btn = document.getElementById("step1Btn");
+
+  function openStep2() {
+    const name = nameInput.value.trim();
+    if (name === "") return;
+
+    // show step2
+    step1.classList.add("hidden-step");
+    step2.classList.remove("hidden-step");
+
+    // fill name in step2
+    nameStep2.value = name;
+    nameStep2.focus();
+  }
+
+  step1Btn.addEventListener("click", openStep2);
+
+  nameInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      openStep2();
+    }
+  });
+
+  // ✅ keep name synced (step2 name edits will update real name field)
+  nameStep2.addEventListener("input", () => {
+    nameInput.value = nameStep2.value;
+  });
+</script>
+
+{% endblock %}

@@ -1,0 +1,270 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Splitwise Admin Dashboard</title>
+{% endblock title %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/admindash.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<br><br><br>
+
+<div class="admin-dashboard">
+<div class="container">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+    <h4>SPLITWISE ADMIN</h4>
+
+    <a class="menu-item {% if admin_dashcard %}active{% endif %}"
+       href="{% url 'adminpanel' %}">Dashboard</a>
+
+    <a class="menu-item {% if add_employee %}active{% endif %}"
+       href="{% url 'add_employee' %}">Add Employee</a>
+
+    <a class="menu-item {% if add_department %}active{% endif %}"
+       href="{% url 'add_department' %}">Add Department</a>
+
+    <a class="menu-item {% if all_employee %}active{% endif %}"
+       href="{% url 'all_employee' %}">All Employees</a>
+
+    <a class="menu-item {% if all_department %}active{% endif %}"
+       href="{% url 'all_department' %}">All Departments</a>
+
+    <hr>
+
+    <a class="menu-item {% if all_quries %}active{% endif %}"
+       href="{% url 'all_quries' %}">All Queries</a>
+
+    <a class="menu-item danger" href="{% url 'logout' %}">Logout</a>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="content">
+
+<h1>Welcome, {{ data.name }}</h1>
+<p class="email">Logged in as: {{ data.email }}</p>
+
+{% if admin_dashcard %}
+
+<!-- DASHBOARD -->
+<div class="cards">
+    <div class="card">
+        <p>Total Employees</p>
+        <h2>{{ data1|length|default:"0" }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Total Departments</p>
+        <h2>{{ depdata|length|default:"0" }}</h2>
+    </div>
+
+    <div class="card">
+        <p>Pending Queries</p>
+        <h2>{{ pendingq|length|default:"0" }}</h2>
+    </div>
+
+    <div class="card">
+        <p>All Queries</p>
+        <h2>{{ allq|length|default:"0" }}</h2>
+    </div>
+</div>
+
+{% elif add_employee %}
+
+<!-- ADD EMPLOYEE -->
+<div class="card">
+<h2>Add New Employee</h2>
+
+<form method="post">
+{% csrf_token %}
+<div class="row">
+    <div class="field">
+        <label>Name</label>
+        <input type="text" name="name" required>
+    </div>
+    <div class="field">
+        <label>Email</label>
+        <input type="email" name="email" required>
+    </div>
+</div>
+
+<div class="row">
+    <div class="field">
+        <label>Contact</label>
+        <input type="text" name="contact" required>
+    </div>
+    <div class="field">
+        <label>Department</label>
+        <select name="dept" required>
+            <option value="">Select</option>
+            {% for d in departments %}
+            <option value="{{ d.id }}">{{ d.d_name }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+
+<button class="btn">Add Employee</button>
+</form>
+</div>
+
+{% elif add_department %}
+
+<!-- ADD DEPARTMENT -->
+<div class="card">
+<h2>Add Department</h2>
+
+<form method="post">
+{% csrf_token %}
+<div class="row">
+    <div class="field">
+        <label>Department Name</label>
+        <input type="text" name="d_name" required>
+    </div>
+    <div class="field">
+        <label>Department Head</label>
+        <input type="text" name="d_head" required>
+    </div>
+</div>
+<button class="btn">Save Department</button>
+</form>
+</div>
+
+{% elif all_employee %}
+
+<!-- ALL EMPLOYEES -->
+<div class="card">
+<h2>All Employees</h2>
+<table>
+<thead>
+<tr>
+<th>#</th><th>Name</th><th>Email</th><th>Department</th><th>Action</th>
+</tr>
+</thead>
+<tbody>
+{% for emp in data1 %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ emp.name }}</td>
+<td>{{ emp.email }}</td>
+<td>{{ emp.department.d_name }}</td>
+<td>
+<a href="{% url 'remove_employee' emp.id %}" class="remove-btn">Remove</a>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="5">No employees found</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+{% elif all_department %}
+
+<!-- ALL DEPARTMENTS -->
+<div class="card">
+<h2>All Departments</h2>
+<table>
+<thead>
+<tr>
+<th>#</th><th>Department</th><th>Head</th><th>Action</th>
+</tr>
+</thead>
+<tbody>
+{% for dep in depdata %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ dep.d_name }}</td>
+<td>{{ dep.d_head }}</td>
+<td>
+<a href="{% url 'remove_department' dep.id %}" class="remove-btn">Remove</a>
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="4">No departments found</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+{% elif all_quries %}
+
+<!-- ALL QUERIES -->
+<div class="card">
+<h2>All Queries</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Email</th>
+<th>Department</th>
+<th>Query</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+{% for q in qdata %}
+<tr>
+<td>{{ forloop.counter }}</td>
+<td>{{ q.Name }}</td>
+<td>{{ q.Email }}</td>
+<td>{{ q.department }}</td>
+<td>{{ q.Query }}</td>
+<td>{{ q.status }}</td>
+<td>
+{% if q.admin_rep %}
+<span style="color:green;">Replied</span>
+{% else %}
+<a href="{% url 'a_reply' q.id %}" class="btn">Reply</a>
+{% endif %}
+</td>
+</tr>
+{% empty %}
+<tr><td colspan="7">No queries found</td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+
+{% elif a_reply %}
+
+<!-- ADMIN REPLY -->
+<div class="card" style="max-width:600px">
+<h2>Admin Reply</h2>
+
+<form method="post" action="{% url 'reply_query' qdata.id %}">
+{% csrf_token %}
+
+<label>Name</label>
+<input type="text" value="{{ qdata.Name }}" readonly>
+
+<label>Email</label>
+<input type="email" value="{{ qdata.Email }}" readonly>
+
+<label>Query</label>
+<textarea readonly>{{ qdata.Query }}</textarea>
+
+<label>Department</label>
+<input type="text" value="{{ qdata.department }}" readonly>
+
+<label>Admin Reply</label>
+<textarea name="admin_reply" required></textarea>
+
+<button class="btn">Send Reply</button>
+</form>
+</div>
+
+{% endif %}
+
+</main>
+</div>
+</div>
+
+{% endblock content %}

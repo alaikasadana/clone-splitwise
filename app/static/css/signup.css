@@ -1,0 +1,226 @@
+.signup-wrapper {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 20px;
+  background: #fff;
+}
+
+.signup-box {
+  width: 100%;
+  max-width: 980px;
+  display: flex;
+  gap: 70px;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.signup-left {
+  width: 300px;
+  display: flex;
+  justify-content: center;
+}
+
+.big-logo {
+  width: 240px;
+  height: auto;
+}
+
+/* Right */
+.signup-right {
+  flex: 1;
+  max-width: 520px;
+}
+
+.mini-title {
+  font-size: 18px;
+  color: #8a8a8a;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.main-title {
+  font-size: 34px;
+  font-weight: 400;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+/* Inputs */
+.signup-input {
+  width: 100%;
+  height: 52px;
+  border: 1px solid #cfcfcf;
+  border-radius: 2px;
+  font-size: 30px;
+  padding: 8px 12px;
+  outline: none;
+}
+
+.signup-input:focus {
+  border-color: #00B386;
+  box-shadow: 0px 0px 0px 3px rgba(0, 179, 134, 0.12);
+}
+
+.small-input {
+  font-size: 20px;
+}
+
+/* Labels */
+.label-text {
+  display: block;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 18px;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.btn-orange {
+  background: #ff6a2b;
+  border: none;
+  padding: 14px 26px;
+  border-radius: 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+  box-shadow: 0px 3px 0px rgba(0, 0, 0, 0.15);
+  transition: 0.2s;
+}
+
+.btn-orange:hover {
+  background: #ff541a;
+}
+
+.or-text {
+  font-size: 16px;
+  color: #888;
+  font-weight: 600;
+}
+
+.btn-google {
+  background: white;
+  border: 1px solid #d0d0d0;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.btn-google img {
+  width: 18px;
+}
+
+/* Terms */
+.terms-text {
+  margin-top: 18px;
+  font-size: 16px;
+  color: #0088cc;
+  font-weight: 600;
+}
+
+.terms-text a {
+  color: #0088cc;
+  text-decoration: underline;
+}
+
+.currency-text {
+  margin-top: 18px;
+  font-size: 16px;
+  color: #777;
+}
+
+.currency-text a {
+  color: #0088cc;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* Hide step */
+.hidden-step {
+  display: none;
+}
+
+/* Captcha fake */
+.captcha-box {
+  margin-top: 22px;
+  width: 360px;
+  height: 76px;
+  border: 1px solid #dcdcdc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #fafafa;
+}
+
+.captcha-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 15px;
+  color: #333;
+}
+
+.loader-dots {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px dotted #0f8a2a;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.captcha-right {
+  text-align: right;
+  font-size: 12px;
+  color: #777;
+}
+
+.captcha-brand {
+  font-weight: 900;
+  color: #111;
+  letter-spacing: 0.7px;
+}
+
+.captcha-links {
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .signup-box {
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+  }
+
+  .signup-left {
+    width: 100%;
+  }
+
+  .signup-right {
+    width: 100%;
+  }
+}

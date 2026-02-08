@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    body, html {
+        height: 100%;
+        margin: 0;
+        background: #f7f8f9;
+        font-family: "Inter", "Segoe UI", sans-serif;
+    }
+
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        background: #ffffff;
+        width: 420px;
+        padding: 40px;
+        border-radius: 14px;
+        box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+        font-size: 28px;
+        font-weight: 700;
+        color: #1cc29f;
+        margin-bottom: 25px;
+    }
+
+    h2 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    p {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 25px;
+        line-height: 1.5;
+    }
+
+    .input-field {
+        width: 100%;
+        padding: 14px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-size: 15px;
+        margin-bottom: 18px;
+        outline: none;
+    }
+
+    .input-field:focus {
+        border-color: #1cc29f;
+        box-shadow: 0 0 0 2px rgba(28,194,159,0.15);
+    }
+
+    .btn-primary {
+        width: 100%;
+        background: #1cc29f;
+        color: #fff;
+        border: none;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .btn-primary:hover {
+        background: #17a589;
+    }
+
+    .message {
+        color: #e74c3c;
+        font-size: 14px;
+        margin-bottom: 15px;
+        text-align: center;
+    }
+</style>
+{% endblock extra_css %}
+
+{% block content %}
+
+<section class="login-container">
+    <div class="login-card">
+
+        <div class="logo">Splitwise</div>
+
+        <h2>Reset password</h2>
+
+        <p>Create a new password for your account.</p>
+
+        {% if msg %}
+            <div class="message">{{ msg }}</div>
+        {% endif %}
+
+        <form method="post" action="{% url 'newpass' %}">
+            {% csrf_token %}
+
+            <input type="email"
+                   name="email"
+                   value="{{ email }}"
+                   readonly
+                   class="input-field">
+
+            <input type="password"
+                   name="new_password"
+                   placeholder="New password"
+                   required
+                   class="input-field">
+
+            <input type="password"
+                   name="confirm_password"
+                   placeholder="Confirm password"
+                   required
+                   class="input-field">
+
+            <button type="submit" class="btn-primary">
+                Update password
+            </button>
+        </form>
+
+    </div>
+</section>
+
+{% endblock content %}

@@ -1,0 +1,233 @@
+/* ✅ Splitwise background triangle feel */
+.login-wrapper {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px 15px;
+
+  background:
+    linear-gradient(to bottom, rgba(255,255,255,0.6), rgba(255,255,255,0.6)),
+    repeating-linear-gradient(
+      135deg,
+      #f5f6f7 0px,
+      #f5f6f7 30px,
+      #f1f2f3 30px,
+      #f1f2f3 60px
+    );
+}
+
+/* ✅ Main card */
+.login-card {
+  width: 100%;
+  max-width: 700px;
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 55px 70px;
+
+  box-shadow: 0px 12px 35px rgba(0, 0, 0, 0.12);
+  border: 1px solid #f1f1f1;
+}
+
+/* Title */
+.login-title {
+  font-size: 44px;
+  font-weight: 400;
+  color: #222;
+  margin-bottom: 28px;
+}
+
+/* Form */
+.login-form {
+  width: 100%;
+}
+
+.login-label {
+  display: block;
+  font-size: 18px;
+  font-weight: 600;
+  color: #222;
+  margin-bottom: 10px;
+  margin-top: 18px;
+}
+
+.login-input {
+  width: 100%;
+  height: 52px;
+  padding: 0 14px;
+  font-size: 16px;
+  border-radius: 2px;
+  border: 1px solid #dfe3e8;
+  outline: none;
+  transition: 0.2s;
+}
+
+.login-input:focus {
+  border-color: #00B386;
+  box-shadow: 0px 0px 0px 3px rgba(0, 179, 134, 0.15);
+}
+
+/* ✅ Captcha (fake placeholder like screenshot) */
+.captcha-box {
+  margin-top: 22px;
+  width: 360px;
+  height: 76px;
+  border: 1px solid #dcdcdc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 14px;
+  background: #fafafa;
+}
+
+.captcha-left {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 15px;
+  color: #333;
+}
+
+.captcha-check {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #0f8a2a;
+  position: relative;
+}
+
+.captcha-check::after {
+  content: "✓";
+  position: absolute;
+  color: white;
+  font-size: 18px;
+  font-weight: 900;
+  top: 5px;
+  left: 11px;
+}
+
+.captcha-right {
+  text-align: right;
+  font-size: 12px;
+  color: #777;
+}
+
+.captcha-brand {
+  font-weight: 900;
+  color: #111;
+  letter-spacing: 0.7px;
+}
+
+.captcha-links {
+  margin-top: 2px;
+  font-size: 11px;
+}
+
+/* ✅ Login button */
+.login-btn {
+  width: 100%;
+  margin-top: 25px;
+  height: 56px;
+  background: #00B386;
+  border: none;
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.25s;
+  box-shadow: 0px 3px 0px rgba(0, 0, 0, 0.12);
+}
+
+.login-btn:hover {
+  background: #009b75;
+}
+
+/* Forgot password */
+.forgot-pass {
+  display: block;
+  text-align: center;
+  margin-top: 22px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #00B386;
+  text-decoration: none;
+}
+
+.forgot-pass:hover {
+  text-decoration: underline;
+}
+
+/* Divider OR */
+.divider {
+  margin: 35px 0 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.divider span {
+  height: 1px;
+  width: 140px;
+  background: #ddd;
+}
+
+.divider p {
+  font-size: 18px;
+  color: #666;
+}
+
+/* Google button */
+.google-btn {
+  width: 100%;
+  height: 56px;
+  border: 1px solid #d0d0d0;
+  background: white;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #222;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+
+  box-shadow: 0px 2px 0px rgba(0,0,0,0.08);
+}
+
+.google-btn:hover {
+  background: #f8f8f8;
+}
+
+.google-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 900;
+  font-size: 18px;
+  color: #4285F4;
+  background: #fff;
+  border: 1px solid #e1e1e1;
+}
+
+/* ✅ Mobile responsive */
+@media (max-width: 768px) {
+  .login-card {
+    padding: 40px 25px;
+  }
+
+  .login-title {
+    font-size: 36px;
+  }
+
+  .captcha-box {
+    width: 100%;
+  }
+}
